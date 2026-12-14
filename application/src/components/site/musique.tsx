@@ -17,7 +17,7 @@ export function MusicToggle() {
   useEffect(() => {
     const a = audio.current;
     if (!a) return;
-    a.volume = 0.7;
+    a.volume = 0.8;
     const sync = () => setOn(!a.paused);
     a.addEventListener("play", sync);
     a.addEventListener("pause", sync);
@@ -62,7 +62,7 @@ export function MusicToggle() {
             />
           ))}
         </span>
-        <span>{on ? "Son" : "Son"}</span>
+        <span>Son</span>
         <span className="sr-only">{on ? " : activé, cliquer pour couper" : " : coupé, cliquer pour lancer la musique"}</span>
       </button>
     </>
