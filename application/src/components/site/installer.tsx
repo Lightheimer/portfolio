@@ -65,7 +65,7 @@ export function InstallButton({ className = "", label = "Installer" }: { classNa
   }
 
   return (
-    <span className="relative inline-flex">
+    <span className="relative flex">
       <button type="button" onClick={onClick} className={className} aria-expanded={prompt ? undefined : help}>
         {label}
         <span className="sr-only"> le portfolio sur cet appareil</span>

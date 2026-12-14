@@ -67,10 +67,10 @@ export function HeroHome() {
       >
         <motion.div style={{ rotateX: rx, rotateY: ry }} className="frame -rotate-2" data-cursor="Moi">
           <Image
-            src="/photos/01-hero-capuche-echarpe.jpg"
-            alt="Portrait de Samuel Koudji, capuche camouflage et écharpe crème"
-            width={1088}
-            height={1445}
+            src="/photos/03-portrait-sherpa-cravate.jpg"
+            alt="Portrait de Samuel Koudji en veste sherpa et cravate"
+            width={1122}
+            height={1402}
             preload
             sizes="(max-width: 640px) 56vw, 330px"
             className="h-auto w-full"

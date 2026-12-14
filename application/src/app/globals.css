@@ -129,3 +129,14 @@ html[data-intro="off"] .intro {
   from { transform: scaleY(1); }
   to { transform: scaleY(0.3); }
 }
+
+/* Petite secousse des boutons flottants : 0,6 s toutes les 9 s, le reste du temps immobile. */
+@keyframes secousse {
+  0%, 7%, 100% { transform: rotate(0); }
+  1% { transform: rotate(-3deg); }
+  2% { transform: rotate(3deg); }
+  3% { transform: rotate(-2deg); }
+  4% { transform: rotate(2deg); }
+  5% { transform: rotate(-1deg); }
+  6% { transform: rotate(0.5deg); }
+}

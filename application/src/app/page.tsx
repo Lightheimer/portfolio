@@ -30,7 +30,7 @@ export default function Home() {
           </Link>
         </Rise>
         <Unveil from="right" className="frame mx-auto w-[min(78vw,380px)] rotate-2">
-          <Image src="/photos/03-portrait-sherpa-cravate.jpg" alt="Portrait de Samuel en veste sherpa et cravate" width={1122} height={1402} sizes="(max-width: 768px) 78vw, 380px" className="h-auto w-full" />
+          <Image src="/photos/08-gilet-gris.jpg" alt="Samuel en gilet gris, mains dans les poches" width={1122} height={1402} sizes="(max-width: 768px) 78vw, 380px" className="h-auto w-full" />
         </Unveil>
       </section>
     </>

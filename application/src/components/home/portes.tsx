@@ -38,9 +38,9 @@ const DOORS = [
     n: "04",
     title: "Parcours",
     line: "De Lomé à Paris, année par année",
-    photo: "/photos/08-gilet-gris.jpg",
-    w: 1122,
-    h: 1402,
+    photo: "/photos/15-fauteuil-ambiance.jpg",
+    w: 1086,
+    h: 1448,
   },
 ];
 
