@@ -2,8 +2,8 @@
 
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { identity } from "@/content/site";
 import { InstallButton } from "@/components/site/installer";
+import { CarteLink } from "@/components/site/carte";
 
 /** Délai sans défilement avant le retour des boutons (ms). */
 const IDLE_MS = 350;
@@ -65,14 +65,12 @@ export function BoutonsFlottants() {
           className={`${btn} w-full bg-creme text-ink shadow-[5px_5px_0_#d2231b]`}
         />
       </div>
-      <a
-        href={identity.card}
-        download
+      <CarteLink
         className={`${btn} animate-[secousse_9s_ease-in-out_0.18s_infinite] bg-rouge text-creme shadow-[5px_5px_0_#0f0e0c] motion-reduce:animate-none`}
       >
         <span>Carte de visite</span>
         <span aria-hidden="true">PDF ↓</span>
-      </a>
+      </CarteLink>
     </motion.div>
   );
 }

@@ -1,4 +1,4 @@
-"""Génère la carte de visite PDF (recto / verso, 85 x 55 mm) et les icônes de l'application.
+"""Génère les cartes de visite PDF (recto / verso, 85 x 55 mm, une par photo, public/cartes/carte-NN.pdf) et les icônes de l'application.
 
 Usage : python3 scripts/carte/generer.py [URL_DU_SITE]
 Écrit public/carte-de-visite-junior-samuel-koudji.pdf, public/carte-de-visite.png,
@@ -33,34 +33,70 @@ body{{font-family:'Inter Tight',sans-serif;-webkit-print-color-adjust:exact;prin
 .it{{font-family:Fraunces,serif;font-style:italic}}
 """
 
-CARD = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>{CSS}
+PHOTOS = [
+    "03-portrait-sherpa-cravate", "08-gilet-gris", "09-casquette-rouge", "13-tenue-veste-kaki",
+    "10-echarpe-creme", "14-tenue-doudoune-noire", "12-tenue-pull-creme", "01-hero-capuche-echarpe",
+]
+
+def photo_b64(name):
+    from PIL import Image
+    import io
+    im = Image.open(ROOT / "public/photos" / f"{name}.jpg").convert("RGB")
+    im.thumbnail((900, 900))
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=80)
+    return base64.b64encode(buf.getvalue()).decode()
+
+GRAIN = ("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'>"
+         "<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/>"
+         "<feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter>"
+         "<rect width='100%' height='100%' filter='url(%23n)'/></svg>")
+
+def card(i, name):
+    ph = photo_b64(name)
+    n = f"{i + 1:02d}"
+    total = f"{len(PHOTOS):02d}"
+    return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>{CSS}
 @page{{size:85mm 55mm;margin:0}}
 .p{{width:85mm;height:55mm;position:relative;overflow:hidden;page-break-after:always}}
 .p:last-child{{page-break-after:auto}}
-.recto{{background:#ece6da;color:#0f0e0c}}
-.verso{{background:#d2231b;color:#f5f0e6}}
-.edge{{position:absolute;left:0;right:0;bottom:-0.2mm;height:4mm}}
+.grain{{position:absolute;inset:0;background:url("{GRAIN}");background-size:120px;opacity:.16;mix-blend-mode:overlay;pointer-events:none}}
+.recto{{background:#0f0e0c;color:#f5f0e6}}
+.photo{{position:absolute;top:0;right:0;width:58%;height:100%;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 42%);mask-image:linear-gradient(to right,transparent 0%,#000 42%)}}
+.photo img{{width:100%;height:100%;object-fit:cover;object-position:50% 16%;filter:grayscale(1) contrast(1.22) brightness(.82)}}
+.photo .teinte{{position:absolute;inset:0;background:linear-gradient(200deg,rgba(150,20,15,.12) 0%,rgba(210,35,27,.55) 100%);mix-blend-mode:multiply}}
+.photo .lueur{{position:absolute;inset:0;background:radial-gradient(circle at 85% 105%,rgba(210,35,27,.55),transparent 55%);mix-blend-mode:screen}}
+.verso{{background:#ece6da;color:#0f0e0c}}
+.stamp{{position:absolute;right:4.5mm;top:4.5mm;width:15mm;height:19mm;background:#f5f0e6;padding:.9mm;outline:.3mm solid #d2231b;transform:rotate(4deg);box-shadow:1.2mm 1.2mm 0 #0f0e0c}}
+.stamp img{{width:100%;height:100%;object-fit:cover;object-position:50% 14%;filter:grayscale(1) contrast(1.1)}}
 </style></head><body>
 <section class="p recto">
-  <p style="position:absolute;top:5mm;left:5.5mm;font-size:5.6pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#d2231b">Développement · Image · Récit</p>
-  <p class="d" style="position:absolute;left:5mm;top:13mm;font-size:30pt">Samuel<br>Koudji</p>
-  <p class="it" style="position:absolute;left:5.5mm;bottom:9mm;font-size:7.2pt">Junior Samuel Koudji · From Serenity</p>
-  <p class="d" style="position:absolute;right:5mm;top:4.2mm;font-size:11pt;color:#d2231b">S·K</p>
-  <svg class="edge" viewBox="0 0 340 16" preserveAspectRatio="none"><path fill="#d2231b" d="M0 9 L14 4 L27 10 L41 3 L56 9 L70 5 L83 11 L98 4 L112 9 L126 2 L141 8 L155 4 L170 10 L184 3 L198 9 L213 5 L227 11 L241 4 L256 8 L270 3 L284 9 L299 5 L313 10 L327 4 L340 8 L340 16 L0 16 Z"/></svg>
+  <div class="photo"><img src="data:image/jpeg;base64,{ph}"><div class="teinte"></div><div class="lueur"></div></div>
+  <div style="position:absolute;left:5mm;top:5mm;bottom:5mm;width:.5mm;background:#d2231b"></div>
+  <p style="position:absolute;left:8mm;top:5mm;font-size:5.2pt;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#d2231b">Développement · Image · Récit</p>
+  <p class="d" style="position:absolute;left:7.6mm;top:14.5mm;font-size:27pt;text-shadow:0 .4mm 1.4mm rgba(0,0,0,.45)">Samuel<br><span style="color:#d2231b">Koudji</span></p>
+  <p class="it" style="position:absolute;left:8mm;bottom:5mm;font-size:6.6pt;color:#e6ded0">Junior Samuel Koudji · From Serenity</p>
+  <p style="position:absolute;right:4mm;bottom:4mm;font-size:5pt;font-weight:600;letter-spacing:.14em;color:#f5f0e6;opacity:.85">N° {n}/{total}</p>
+  <div class="grain"></div>
 </section>
 <section class="p verso">
-  <div style="position:absolute;left:5mm;top:5mm;width:27mm;height:27mm;background:#f5f0e6;padding:2mm">{qr_svg.replace('<svg', '<svg style="width:100%;height:100%"')}</div>
-  <p style="position:absolute;left:5mm;top:34mm;width:27mm;font-size:5pt;line-height:1.3;opacity:.9">Scannez pour ouvrir le portfolio</p>
-  <div style="position:absolute;left:37mm;top:5.5mm;right:4mm">
-    <p class="d" style="font-size:13pt">Écrivez-moi</p>
-    <div style="margin-top:3mm;display:flex;flex-direction:column;gap:1.6mm;font-size:6.6pt;line-height:1.2">
+  <div style="position:absolute;left:5mm;top:5mm;width:25mm;height:25mm;background:#f5f0e6;padding:1.8mm;box-shadow:1.4mm 1.4mm 0 #d2231b">{qr_svg.replace('<svg', '<svg style="width:100%;height:100%"')}</div>
+  <p style="position:absolute;left:5mm;top:33.5mm;width:27mm;font-size:4.8pt;line-height:1.3;color:#5f584d">Scannez : le portfolio s'ouvre</p>
+  <div style="position:absolute;left:36mm;top:6mm;right:21mm">
+    <p class="d" style="font-size:12.5pt">Écrivez-moi</p>
+    <div style="margin-top:2.6mm;display:flex;flex-direction:column;gap:1.4mm;font-size:6.2pt;line-height:1.2">
       <p>koudjisamson@gmail.com</p>
       <p>+33 6 66 66 83 24</p>
       <p>in/junior-samuel-koudji</p>
       <p>github.com/Lightheimer</p>
     </div>
   </div>
-  <p style="position:absolute;left:5mm;right:4mm;bottom:4.5mm;font-size:6pt;font-weight:600;letter-spacing:.06em">{short}</p>
+  <div class="stamp"><img src="data:image/jpeg;base64,{ph}"></div>
+  <p style="position:absolute;left:36mm;bottom:9mm;font-size:5.8pt;font-weight:600;letter-spacing:.05em;color:#d2231b">{short}</p>
+  <svg style="position:absolute;left:0;right:0;bottom:-.2mm;height:4.4mm;width:100%" viewBox="0 0 340 16" preserveAspectRatio="none"><path fill="#0f0e0c" d="M0 9 L14 4 L27 10 L41 3 L56 9 L70 5 L83 11 L98 4 L112 9 L126 2 L141 8 L155 4 L170 10 L184 3 L198 9 L213 5 L227 11 L241 4 L256 8 L270 3 L284 9 L299 5 L313 10 L327 4 L340 8 L340 16 L0 16 Z"/></svg>
+  <p style="position:absolute;right:4mm;bottom:5.6mm;font-size:4.6pt;font-weight:600;letter-spacing:.14em;color:#5f584d">S·K · {n}/{total}</p>
+  <div class="grain" style="opacity:.1;mix-blend-mode:multiply"></div>
 </section>
 </body></html>"""
 
@@ -73,15 +109,22 @@ p{{color:#f5f0e6;font-size:{f}px;transform:translateY({dy}px)}}
 out = ROOT / "public"
 with sync_playwright() as p:
     b = p.chromium.launch()
+    (out / "cartes").mkdir(exist_ok=True)
     pg = b.new_page()
-    pg.set_content(CARD, wait_until="networkidle")
-    pg.wait_for_timeout(300)
-    pg.pdf(path=str(out / "carte-de-visite-junior-samuel-koudji.pdf"), width="85mm", height="55mm", print_background=True, prefer_css_page_size=True)
-    # Aperçu PNG (recto au-dessus du verso) pour contrôle visuel.
-    pg2 = b.new_page(viewport={"width": 322, "height": 208 * 2}, device_scale_factor=3)
-    pg2.set_content(CARD.replace("page-break-after:always", ""), wait_until="networkidle")
-    pg2.wait_for_timeout(300)
-    pg2.screenshot(path=str(out / "carte-de-visite.png"), full_page=True)
+    for i, name in enumerate(PHOTOS):
+        html = card(i, name)
+        pg.set_content(html, wait_until="networkidle")
+        pg.evaluate("document.fonts.ready")
+        pg.wait_for_timeout(400)
+        target = out / "cartes" / f"carte-{i + 1:02d}.pdf"
+        pg.pdf(path=str(target), width="85mm", height="55mm", print_background=True, prefer_css_page_size=True)
+        if i == 0:
+            pg.pdf(path=str(out / "carte-de-visite-junior-samuel-koudji.pdf"), width="85mm", height="55mm", print_background=True, prefer_css_page_size=True)
+            prev = b.new_page(viewport={"width": 322, "height": 416}, device_scale_factor=3)
+            prev.set_content(html.replace("page-break-after:always", ""), wait_until="networkidle")
+            prev.evaluate("document.fonts.ready")
+            prev.wait_for_timeout(400)
+            prev.screenshot(path=str(out / "carte-de-visite.png"), full_page=True)
     for name, size, font_px, dy in [("icone-192.png", 192, 92, 4), ("icone-512.png", 512, 246, 10), ("icone-maskable-512.png", 512, 170, 7), ("apple", 180, 86, 4)]:
         ip = b.new_page(viewport={"width": size, "height": size})
         ip.set_content(ICON.format(css=CSS, s=size, f=font_px, dy=dy), wait_until="networkidle")

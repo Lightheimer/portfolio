@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { identity } from "@/content/site";
 import { InstallButton } from "@/components/site/installer";
+import { CarteLink } from "@/components/site/carte";
 
 type Canal = {
   label: string;
@@ -14,6 +15,7 @@ type Canal = {
   external?: boolean;
   download?: boolean;
   install?: boolean;
+  card?: boolean;
 };
 
 const canaux: Canal[] = [
@@ -35,7 +37,7 @@ const canaux: Canal[] = [
   { label: "LinkedIn", value: "Junior Samuel Koudji", href: identity.linkedin, action: "Ouvrir", external: true },
   { label: "GitHub", value: "Lightheimer", href: identity.github, action: "Ouvrir", external: true },
   { label: "CV", value: "Version PDF", href: identity.cv, action: "Télécharger", download: true },
-  { label: "Carte", value: "Carte de visite + QR", href: identity.card, action: "Télécharger", download: true },
+  { label: "Carte", value: "Carte de visite + QR", href: identity.card, action: "Télécharger", card: true },
   { label: "Appli", value: "Sur votre téléphone", href: "", action: "Installer", install: true },
 ];
 
@@ -111,7 +113,12 @@ export function Canaux({ tone = "rouge" }: { tone?: "rouge" | "ink" }) {
                     <span className="sr-only"> {c.label === "E-mail" ? "l'adresse e-mail" : "le numéro"}</span>
                   </button>
                 )}
-                {c.install ? (
+                {c.card ? (
+                  <CarteLink className="inline-flex min-h-11 min-w-28 items-center justify-center bg-creme px-4 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-transform hover:-translate-y-0.5">
+                    {c.action}
+                    <span className="sr-only"> la carte de visite</span>
+                  </CarteLink>
+                ) : c.install ? (
                   <InstallButton className="inline-flex min-h-11 min-w-28 items-center justify-center bg-creme px-4 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-transform hover:-translate-y-0.5" />
                 ) : (
                 <a
@@ -166,9 +173,7 @@ export function CanauxCompacts() {
       <a className={btn} href={identity.github} target="_blank" rel="noreferrer">
         GitHub<span className="sr-only"> (nouvel onglet)</span>
       </a>
-      <a className={btn} href={identity.card} download>
-        Carte de visite (PDF)
-      </a>
+      <CarteLink className={btn}>Carte de visite (PDF)</CarteLink>
       <InstallButton className={btn} label="Installer l'appli" />
     </div>
   );

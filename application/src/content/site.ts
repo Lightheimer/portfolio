@@ -13,6 +13,8 @@ export const identity = {
   phone: "+33 6 66 66 83 24",
   phoneHref: "+33666668324",
   card: "/carte-de-visite-junior-samuel-koudji.pdf",
+  /** Huit cartes, une photo chacune : le lien passe à la suivante à chaque téléchargement. */
+  cards: Array.from({ length: 8 }, (_, i) => `/cartes/carte-${String(i + 1).padStart(2, "0")}.pdf`),
   /** Musique de fond (bouton « Son » de l'en-tête). null = pas de bouton. */
   music: "/musique/lumiere-lente.m4a" as string | null,
   github: "https://github.com/Lightheimer",
