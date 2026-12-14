@@ -12,6 +12,7 @@ export const identity = {
   email: "koudjisamson@gmail.com",
   phone: "+33 6 66 66 83 24",
   phoneHref: "+33666668324",
+  card: "/carte-de-visite-junior-samuel-koudji.pdf",
   github: "https://github.com/Lightheimer",
   linkedin: "https://www.linkedin.com/in/junior-samuel-koudji-9a4622279/",
   cv: "/CV-Junior-Samuel-KOUDJI.pdf",

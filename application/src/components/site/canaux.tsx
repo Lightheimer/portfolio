@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { identity } from "@/content/site";
+import { InstallButton } from "@/components/site/installer";
 
 type Canal = {
   label: string;
@@ -12,6 +13,7 @@ type Canal = {
   action: string;
   external?: boolean;
   download?: boolean;
+  install?: boolean;
 };
 
 const canaux: Canal[] = [
@@ -33,6 +35,8 @@ const canaux: Canal[] = [
   { label: "LinkedIn", value: "Junior Samuel Koudji", href: identity.linkedin, action: "Ouvrir", external: true },
   { label: "GitHub", value: "Lightheimer", href: identity.github, action: "Ouvrir", external: true },
   { label: "CV", value: "Version PDF", href: identity.cv, action: "Télécharger", download: true },
+  { label: "Carte", value: "Carte de visite + QR", href: identity.card, action: "Télécharger", download: true },
+  { label: "Appli", value: "Sur votre téléphone", href: "", action: "Installer", install: true },
 ];
 
 async function copier(text: string) {
@@ -107,6 +111,9 @@ export function Canaux({ tone = "rouge" }: { tone?: "rouge" | "ink" }) {
                     <span className="sr-only"> {c.label === "E-mail" ? "l'adresse e-mail" : "le numéro"}</span>
                   </button>
                 )}
+                {c.install ? (
+                  <InstallButton className="inline-flex min-h-11 min-w-28 items-center justify-center bg-creme px-4 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-transform hover:-translate-y-0.5" />
+                ) : (
                 <a
                   href={c.href}
                   {...(c.external ? { target: "_blank", rel: "noreferrer" } : {})}
@@ -120,6 +127,7 @@ export function Canaux({ tone = "rouge" }: { tone?: "rouge" | "ink" }) {
                     {c.external ? " (nouvel onglet)" : ""}
                   </span>
                 </a>
+                )}
               </span>
             </div>
           </motion.li>
@@ -158,6 +166,10 @@ export function CanauxCompacts() {
       <a className={btn} href={identity.github} target="_blank" rel="noreferrer">
         GitHub<span className="sr-only"> (nouvel onglet)</span>
       </a>
+      <a className={btn} href={identity.card} download>
+        Carte de visite (PDF)
+      </a>
+      <InstallButton className={btn} label="Installer l'appli" />
     </div>
   );
 }
