@@ -13,6 +13,8 @@ export const identity = {
   phone: "+33 6 66 66 83 24",
   phoneHref: "+33666668324",
   card: "/carte-de-visite-junior-samuel-koudji.pdf",
+  /** Musique de fond (bouton « Son » de l'en-tête). null = pas de bouton. */
+  music: null as string | null,
   github: "https://github.com/Lightheimer",
   linkedin: "https://www.linkedin.com/in/junior-samuel-koudji-9a4622279/",
   cv: "/CV-Junior-Samuel-KOUDJI.pdf",

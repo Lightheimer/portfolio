@@ -1,5 +1,6 @@
 "use client";
 
+import { MusicToggle } from "@/components/site/musique";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -89,6 +90,7 @@ export function Header() {
             ))}
           </nav>
           <div className="pointer-events-auto flex items-center gap-5">
+            <MusicToggle />
             <span className="hidden sm:inline">
               <ParisClock />
             </span>

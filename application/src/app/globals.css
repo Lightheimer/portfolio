@@ -123,3 +123,9 @@ body {
 html[data-intro="off"] .intro {
   display: none;
 }
+
+/* Égaliseur du bouton « Son » (repris de daddyyankee, sound-bar). */
+@keyframes son {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0.3); }
+}
