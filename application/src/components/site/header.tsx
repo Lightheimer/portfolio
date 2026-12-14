@@ -2,6 +2,7 @@
 
 import { MusicToggle } from "@/components/site/musique";
 import Link from "next/link";
+import { motion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
@@ -32,6 +33,9 @@ function ParisClock() {
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  // Le menu reste affiché le temps de son animation de fermeture, puis il est retiré (hidden).
+  const [shown, setShown] = useState(false);
+  if (open && !shown) setShown(true);
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -108,16 +112,30 @@ export function Header() {
         </div>
       </header>
 
-      <div
+      <motion.div
         id="menu-plein-ecran"
         ref={menuRef}
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
-        hidden={!open}
+        hidden={!shown}
+        initial={false}
+        animate={open ? { clipPath: "inset(0 0 0% 0)" } : { clipPath: "inset(0 0 100% 0)" }}
+        transition={{ duration: open ? 0.75 : 0.55, ease: [0.76, 0, 0.24, 1] }}
+        onAnimationComplete={() => {
+          if (!open) setShown(false);
+        }}
         className="fixed inset-0 z-[75] flex flex-col bg-ink px-6 pb-10 pt-6 text-creme"
       >
-        <div className="flex items-center justify-between">
+        {/* Rideau rouge qui passe juste avant le noir, comme entre les pages. */}
+        <motion.span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-rouge"
+          initial={false}
+          animate={open ? { clipPath: "inset(100% 0 0 0)" } : { clipPath: "inset(0% 0 0 0)" }}
+          transition={{ duration: 0.7, delay: open ? 0.15 : 0, ease: [0.76, 0, 0.24, 1] }}
+        />
+        <div className="relative flex items-center justify-between">
           <Link href="/" onClick={() => setOpen(false)} className="display text-2xl">
             S·K
           </Link>
@@ -132,24 +150,32 @@ export function Header() {
             Fermer
           </button>
         </div>
-        <nav aria-label="Pages" className="mt-auto flex flex-col">
-          {NAV.map((l) => (
+        <nav aria-label="Pages" className="relative mt-auto flex flex-col">
+          {NAV.map((l, i) => (
+            <div key={l.href} className="overflow-hidden border-t border-creme/15">
+            <motion.div
+              initial={false}
+              animate={open ? { y: "0%", opacity: 1 } : { y: "110%", opacity: 0 }}
+              transition={{ duration: 0.8, delay: open ? 0.35 + i * 0.07 : 0, ease: [0.16, 1, 0.3, 1] }}
+            >
             <Link
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
               aria-current={pathname === l.href ? "page" : undefined}
-              className="display flex items-baseline gap-4 border-t border-creme/15 py-2 text-[clamp(3rem,13vw,6rem)]"
+              className="display group flex items-baseline gap-4 py-2 text-[clamp(3rem,13vw,6rem)] transition-colors hover:text-rouge"
             >
               <span className="font-sans text-sm tracking-normal text-rouge">{l.n}</span>
-              {l.label}
+              <span className="transition-transform duration-500 group-hover:translate-x-3">{l.label}</span>
             </Link>
+            </motion.div>
+            </div>
           ))}
         </nav>
-        <p className="mt-8 text-sm text-muted-on-ink">
+        <p className="relative mt-8 text-sm text-muted-on-ink">
           <ParisClock />
         </p>
-      </div>
+      </motion.div>
     </>
   );
 }

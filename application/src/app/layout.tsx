@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Footer } from "@/components/fin";
 import { BoutonsFlottants, HautDePage } from "@/components/site/flottants";
+import { Progression } from "@/components/site/progression";
 import { Cursor } from "@/components/site/cursor";
 import { Header } from "@/components/site/header";
 import { MotionRoot } from "@/components/site/motion-root";
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <main id="contenu">{children}</main>
           <Footer />
           <BoutonsFlottants />
+          <Progression />
           <HautDePage />
         </MotionRoot>
       </body>

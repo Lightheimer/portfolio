@@ -85,6 +85,15 @@ export function Portes() {
                 />
                 <span className={`absolute inset-0 transition-colors duration-700 ${on ? "bg-ink/25" : "bg-ink/60"}`} />
                 <span className="absolute left-5 top-5 text-sm font-semibold tracking-[0.1em] text-rouge">{d.n}</span>
+                {/* Bouton « Entrer » : on voit tout de suite que la porte s'ouvre. */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute right-5 top-5 flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.12em] transition-all duration-500 ${
+                    on ? "bg-creme px-4 py-3 text-ink shadow-[5px_5px_0_#d2231b]" : "h-11 w-11 justify-center bg-creme/90 text-ink"
+                  }`}
+                >
+                  {on ? <>Entrer <span className="transition-transform group-hover:translate-x-1">→</span></> : <span className="relative flex h-full w-full items-center justify-center"><span className="absolute inset-0 animate-ping bg-creme/60 motion-reduce:animate-none" />+</span>}
+                </span>
                 <span
                   className={`display absolute bottom-6 left-5 origin-bottom-left whitespace-nowrap text-[clamp(3rem,5.5vw,6.5rem)] transition-transform duration-700 ${
                     on ? "rotate-0" : "-rotate-90 translate-x-[0.9em]"
@@ -126,6 +135,9 @@ export function Portes() {
                 <Image src={d.photo} alt="" fill sizes="100vw" className="object-cover" />
                 <span className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" />
                 <span className="absolute left-4 top-4 text-sm font-semibold tracking-[0.1em] text-rouge">{d.n}</span>
+                <span aria-hidden="true" className="absolute right-4 top-4 flex items-center gap-2 bg-creme px-4 py-3 font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink shadow-[5px_5px_0_#d2231b]">
+                  Entrer <span>→</span>
+                </span>
                 <span className="absolute bottom-5 left-4 right-4">
                   <span className="display block text-[clamp(3.25rem,14vw,6rem)]">{d.title}</span>
                   <span className="mt-1 block text-base">
