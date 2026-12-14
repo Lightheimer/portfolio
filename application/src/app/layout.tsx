@@ -1,126 +1,59 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { cormorant, geist, geistMono } from "@/lib/fonts";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
-import { ReadingProgress } from "@/components/effects/reading-progress";
+import { Footer } from "@/components/fin";
+import { Cursor } from "@/components/site/cursor";
+import { Header } from "@/components/site/header";
+import { MotionRoot } from "@/components/site/motion-root";
 
 const SITE_URL = "https://application-nine-henna.vercel.app";
-const TITLE = "Junior Samuel KOUDJI · Software Engineer";
+const TITLE = "Junior Samuel Koudji · Développement, image, récit";
 const DESCRIPTION =
-  "Software Engineer fullstack. Laravel, Next.js, Java, Shopify. Ex-stagiaire UNICEF Togo. Disponible en alternance a Paris des octobre 2026.";
+  "Développeur full-stack entre Paris et Lomé, aussi devant l'objectif et derrière un roman. Produits, boutiques en ligne, outils métier : UNICEF Togo, ITIC Paris, studio Serenity.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: TITLE,
-    template: "%s. Junior Samuel KOUDJI",
-  },
+  title: { default: TITLE, template: "%s · Junior Samuel Koudji" },
   description: DESCRIPTION,
-  applicationName: "Portfolio Junior Samuel KOUDJI",
-  authors: [{ name: "Junior Samuel KOUDJI", url: SITE_URL }],
-  creator: "Junior Samuel KOUDJI",
-  keywords: [
-    "Software Engineer",
-    "Developpeur Fullstack",
-    "Laravel",
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Java Spring",
-    "Shopify",
-    "Prisma",
-    "Supabase",
-    "PostgreSQL",
-    "Alternance Paris 2026",
-    "UNICEF Togo",
-    "ICT4D",
-    "Lome",
-    "Paris",
-  ],
+  applicationName: "Portfolio Junior Samuel Koudji",
+  authors: [{ name: "Junior Samuel Koudji", url: SITE_URL }],
+  creator: "Junior Samuel Koudji",
   alternates: { canonical: "/" },
-  category: "technology",
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "profile",
-    locale: "fr_FR",
-    siteName: "Junior Samuel KOUDJI",
-    url: SITE_URL,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
-  },
+  openGraph: { title: TITLE, description: DESCRIPTION, type: "profile", locale: "fr_FR", siteName: "Junior Samuel Koudji", url: SITE_URL },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+  robots: { index: true, follow: true },
   icons: { icon: "/favicon.ico" },
+  appleWebApp: { capable: true, title: "Samuel Koudji", statusBarStyle: "default" },
 };
+
+export const viewport: Viewport = { themeColor: "#ece6da" };
 
 const PERSON_JSONLD = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Junior Samuel KOUDJI",
-  alternateName: "J. Samuel Koudji",
-  jobTitle: "Software Engineer",
+  name: "Junior Samuel Koudji",
+  jobTitle: "Développeur full-stack",
   url: SITE_URL,
   email: "mailto:koudjisamson@gmail.com",
   description: DESCRIPTION,
-  image: `${SITE_URL}/profile.jpg`,
   address: [
-    { "@type": "PostalAddress", addressLocality: "Lome", addressCountry: "TG" },
     { "@type": "PostalAddress", addressLocality: "Paris", addressCountry: "FR" },
+    { "@type": "PostalAddress", addressLocality: "Lomé", addressCountry: "TG" },
   ],
-  sameAs: [
-    "https://github.com/Lightheimer",
-  ],
-  knowsAbout: [
-    "Laravel",
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Java Spring",
-    "PostgreSQL",
-    "Shopify",
-    "Offline-first",
-    "ICT4D",
-  ],
-  seeks: {
-    "@type": "JobPosting",
-    title: "Alternance Software Engineer",
-    employmentType: "INTERN",
-    jobLocation: {
-      "@type": "Place",
-      address: { "@type": "PostalAddress", addressLocality: "Paris", addressCountry: "FR" },
-    },
-    datePosted: "2026-01-01",
-  },
+  sameAs: ["https://github.com/Lightheimer", "https://www.linkedin.com/in/junior-samuel-koudji-9a4622279/"],
+  knowsAbout: ["Next.js", "React", "TypeScript", "Laravel", "Spring Boot", "PostgreSQL", "E-commerce", "ICT4D"],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="fr"
-      data-theme="light"
-      className={`${cormorant.variable} ${geist.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSONLD) }}
-        />
-        <ReadingProgress />
-        <SiteHeader />
-        <main className="flex flex-1 flex-col">{children}</main>
-        <SiteFooter />
+    <html lang="fr">
+      <body className="grain min-h-screen">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSONLD) }} />
+        <MotionRoot>
+          <Header />
+          <Cursor />
+          <main id="contenu">{children}</main>
+          <Footer />
+        </MotionRoot>
       </body>
     </html>
   );

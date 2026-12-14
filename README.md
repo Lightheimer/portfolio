@@ -7,11 +7,15 @@ Portfolio personnel. Software engineer · Laravel · Next.js · ICT4D.
 - `Analyse/` — brief, recherches, sources, dogmes appliqués.
 - `application/` — Next.js 16 + TypeScript + Tailwind v4. App Router.
 
-## Direction artistique
+## Direction artistique (refonte déc. 2026)
 
-Cartier-Serenity (canon chaude). Ivoire `#F8F6F1`, noir `#0A0A0A`, doré `#B8935A`, cendre `#E8E4DC`. Polices Fraunces (display) + Inter (texte). Light-first, dark optionnel discret.
+Édition cinématique : papier `#ECE6DA`, encre `#0F0E0C`, rouge `#D2231B`, crème `#F5F0E6`.
+Polices libres auto-hébergées (@fontsource) : Anton (titres d'affiche), Inter Tight (texte), Fraunces italique (accents).
+Références analysées dans `Lightheimer/design-library` : `daddyyankee` (chapitres, années géantes, bords déchirés, photos encadrées),
+`premotio` (liste à flèche, affiches en anneau), `monument` (transitions franches).
 
-Référence dogme : `/memories/serenity-design-principles.md`.
+Contenu : `application/src/content/site.ts`. Photos (étalonnées, 1600 px max) : `application/public/photos`, captures de projets : `application/public/projets`.
+Mouvement : `motion` (défilement), coupé ou réduit à des fondus avec « réduire les animations ».
 
 ## Démarrer
 
