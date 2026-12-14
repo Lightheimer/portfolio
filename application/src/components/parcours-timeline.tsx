@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import { chapters, moments, type Tone } from "@/content/site";
-import { TornEdge } from "./torn-edge";
+import { LetterRise } from "@/components/site/reveal";
+import { TornEdge } from "@/components/site/torn-edge";
 
 const TONES: Record<Tone, { bg: string; fill: string; text: string; muted: string; year: string; rule: string }> = {
   paper: { bg: "bg-paper", fill: "#ece6da", text: "text-ink", muted: "text-muted", year: "text-ink", rule: "bg-ink/25" },
@@ -28,11 +29,10 @@ export function Parcours() {
 
   return (
     <section id="parcours" aria-labelledby="parcours-titre" className="relative">
-      <div className="relative bg-paper px-5 pb-20 pt-24 sm:px-8 sm:pt-32">
-        <TornEdge color="#ece6da" />
-        <h2 id="parcours-titre" className="display text-center text-[clamp(4.5rem,17vw,17rem)] text-rouge">
-          Parcours
-        </h2>
+      <div className="relative bg-paper px-5 pb-20 pt-28 sm:px-8 sm:pt-32">
+        <h1 id="parcours-titre" className="text-center">
+          <LetterRise text="Parcours" delay={0.55} className="display block text-[clamp(4.5rem,19vw,20rem)] text-rouge" />
+        </h1>
         <ol className="mx-auto mt-10 flex max-w-3xl flex-col items-center gap-1">
           {chapters.map((c) => (
             <li key={c.n} className="flex items-baseline gap-3">

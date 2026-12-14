@@ -1,10 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { Footer } from "@/components/fin";
+import { Cursor } from "@/components/site/cursor";
+import { Header } from "@/components/site/header";
+import { MotionRoot } from "@/components/site/motion-root";
 
 const SITE_URL = "https://application-nine-henna.vercel.app";
-const TITLE = "Junior Samuel Koudji · Développeur full-stack";
+const TITLE = "Junior Samuel Koudji · Développement, image, récit";
 const DESCRIPTION =
-  "Développeur full-stack entre Paris et Lomé. Produits, boutiques en ligne et outils métier : UNICEF Togo, ITIC Paris, studio Serenity.";
+  "Développeur full-stack entre Paris et Lomé, aussi devant l'objectif et derrière un roman. Produits, boutiques en ligne, outils métier : UNICEF Togo, ITIC Paris, studio Serenity.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -14,22 +18,13 @@ export const metadata: Metadata = {
   authors: [{ name: "Junior Samuel Koudji", url: SITE_URL }],
   creator: "Junior Samuel Koudji",
   alternates: { canonical: "/" },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "profile",
-    locale: "fr_FR",
-    siteName: "Junior Samuel Koudji",
-    url: SITE_URL,
-  },
+  openGraph: { title: TITLE, description: DESCRIPTION, type: "profile", locale: "fr_FR", siteName: "Junior Samuel Koudji", url: SITE_URL },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
   robots: { index: true, follow: true },
   icons: { icon: "/favicon.ico" },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#ece6da",
-};
+export const viewport: Viewport = { themeColor: "#ece6da" };
 
 const PERSON_JSONLD = {
   "@context": "https://schema.org",
@@ -52,7 +47,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="fr">
       <body className="grain min-h-screen">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSONLD) }} />
-        {children}
+        <MotionRoot>
+          <Header />
+          <Cursor />
+          <main id="contenu">{children}</main>
+          <Footer />
+        </MotionRoot>
       </body>
     </html>
   );

@@ -1,6 +1,5 @@
-import Image from "next/image";
 import { capabilities, identity, stack } from "@/content/site";
-import { TornEdge } from "./torn-edge";
+import { TornEdge } from "@/components/site/torn-edge";
 
 /** Ce que je fais + bandeau des outils (défilé CSS, figé si mouvement réduit). */
 export function Savoirs() {
@@ -36,49 +35,11 @@ export function Savoirs() {
   );
 }
 
-/** Créations : RADIANCE et la pochette de La Voix Bleue, présentée comme une pochette. */
-export function Creations() {
-  return (
-    <section aria-labelledby="creations-titre" className="relative bg-ink px-5 py-24 text-creme sm:px-8 sm:py-32">
-      <TornEdge color="#0f0e0c" />
-      <h2 id="creations-titre" className="display text-[clamp(4rem,13vw,12rem)]">
-        À côté du code
-      </h2>
-      <div className="mt-12 grid gap-12 md:grid-cols-2">
-        <article>
-          <p className="serif-it text-lg text-muted-on-ink">Roman · en cours</p>
-          <h3 className="display mt-2 text-[clamp(3rem,7vw,6rem)] text-rouge">Radiance</h3>
-          <p className="mt-4 max-w-lg text-[1.25rem] leading-snug">
-            Un shōnen écrit à la main, chapitre après chapitre. Je l&apos;écris et je le lis dans The Book, l&apos;atelier
-            que j&apos;ai construit pour lui, bientôt avec des voix et de la musique.
-          </p>
-        </article>
-        <article className="flex flex-col items-start gap-4 md:items-end">
-          <div className="frame w-[min(80vw,360px)] rotate-2">
-            <Image
-              src="/photos/21-cover-la-voix-bleue.jpg"
-              alt="Pochette de La Voix Bleue"
-              width={1122}
-              height={1402}
-              sizes="(max-width: 768px) 80vw, 360px"
-              className="h-auto w-full"
-            />
-          </div>
-          <p className="text-sm uppercase tracking-[0.08em] text-muted-on-ink">La Voix Bleue · pochette</p>
-        </article>
-      </div>
-    </section>
-  );
-}
-
 /** Contact : deux chemins, recruteurs et clients. */
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-titre" className="on-rouge relative bg-rouge px-5 pb-16 pt-24 text-creme sm:px-8 sm:pt-32">
+    <section id="contact" aria-label="Me contacter" className="on-rouge relative bg-rouge px-5 pb-16 pt-24 text-creme sm:px-8 sm:pt-28">
       <TornEdge color="#d2231b" variant={1} />
-      <h2 id="contact-titre" className="display text-[clamp(4.5rem,15vw,15rem)]">
-        On travaille ensemble ?
-      </h2>
       <div className="mt-14 grid gap-12 md:grid-cols-2">
         <div>
           <p className="serif-it text-xl">Vous recrutez</p>

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { projects, type Project } from "@/content/site";
-import { TornEdge } from "./torn-edge";
+import { TornEdge } from "@/components/site/torn-edge";
 
 function Poster({ p, className = "" }: { p: Project; className?: string }) {
   if (!p.image && p.poster) {
@@ -89,7 +89,7 @@ export function Projets() {
           Réalisations <span className="align-top font-sans text-2xl tracking-normal text-rouge">({projects.length})</span>
         </h2>
         <p className="mt-4 max-w-xl text-[1.25rem] leading-snug text-muted-on-ink sm:text-[1.5rem]">
-          Des produits en ligne, utilisés par de vraies personnes. <span className="serif-it text-creme">Choisis-en un.</span>
+          Des produits en ligne, utilisés par de vraies personnes. <span className="serif-it text-creme">Choisissez-en un.</span>
         </p>
       </div>
 

@@ -1,12 +1,15 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-const LINKS = [
-  { href: "#parcours", label: "Parcours" },
-  { href: "#projets", label: "Projets" },
-  { href: "#portraits", label: "Portraits" },
-  { href: "#contact", label: "Contact" },
+export const NAV = [
+  { href: "/developpement", label: "Développement", n: "01" },
+  { href: "/image", label: "Image", n: "02" },
+  { href: "/creations", label: "Créations", n: "03" },
+  { href: "/parcours", label: "Parcours", n: "04" },
+  { href: "/contact", label: "Contact", n: "05" },
 ];
 
 function ParisClock() {
@@ -22,10 +25,11 @@ function ParisClock() {
 }
 
 /**
- * Barre fixe en mode « difference » : lisible sur le papier, le rouge et l'encre
- * sans changer de couleur selon la section.
+ * Barre fixe en mode « difference » (lisible sur toutes les couleurs) + menu plein écran
+ * (focus piégé, Échap). Sur ordinateur, le menu s'ouvre aussi : c'est une scène à part entière.
  */
 export function Header() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -34,8 +38,7 @@ export function Header() {
     if (!open) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const first = menuRef.current?.querySelector<HTMLElement>("a,button");
-    first?.focus();
+    menuRef.current?.querySelector<HTMLElement>("a,button")?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
@@ -64,20 +67,25 @@ export function Header() {
     <>
       <a
         href="#contenu"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:bg-creme focus:px-4 focus:py-2 focus:text-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:bg-creme focus:px-4 focus:py-2 focus:text-ink"
       >
         Aller au contenu
       </a>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 text-white mix-blend-difference">
         <div className="flex items-center justify-between px-5 py-4 text-[0.8125rem] font-medium uppercase tracking-[0.08em] sm:px-8">
-          <a href="#haut" className="pointer-events-auto display text-2xl tracking-normal" aria-label="Retour en haut">
+          <Link href="/" className="pointer-events-auto display text-2xl tracking-normal" aria-label="Accueil">
             S·K
-          </a>
-          <nav aria-label="Sections" className="pointer-events-auto hidden gap-8 md:flex">
-            {LINKS.map((l) => (
-              <a key={l.href} href={l.href} className="transition-opacity hover:opacity-60">
+          </Link>
+          <nav aria-label="Pages" className="pointer-events-auto hidden gap-7 lg:flex">
+            {NAV.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={pathname === l.href ? "page" : undefined}
+                className={`transition-opacity hover:opacity-60 ${pathname === l.href ? "underline decoration-2 underline-offset-[6px]" : ""}`}
+              >
                 {l.label}
-              </a>
+              </Link>
             ))}
           </nav>
           <div className="pointer-events-auto flex items-center gap-5">
@@ -90,7 +98,7 @@ export function Header() {
               onClick={() => setOpen(true)}
               aria-expanded={open}
               aria-controls="menu-plein-ecran"
-              className="min-h-11 uppercase md:hidden"
+              className="min-h-11 uppercase lg:hidden"
             >
               Menu
             </button>
@@ -105,9 +113,12 @@ export function Header() {
         aria-modal="true"
         aria-label="Menu"
         hidden={!open}
-        className="fixed inset-0 z-[65] flex flex-col bg-ink px-6 pb-10 pt-6 text-creme"
+        className="fixed inset-0 z-[75] flex flex-col bg-ink px-6 pb-10 pt-6 text-creme"
       >
-        <div className="flex justify-end">
+        <div className="flex items-center justify-between">
+          <Link href="/" onClick={() => setOpen(false)} className="display text-2xl">
+            S·K
+          </Link>
           <button
             type="button"
             onClick={() => {
@@ -119,17 +130,18 @@ export function Header() {
             Fermer
           </button>
         </div>
-        <nav aria-label="Sections" className="mt-auto flex flex-col">
-          {LINKS.map((l, i) => (
-            <a
+        <nav aria-label="Pages" className="mt-auto flex flex-col">
+          {NAV.map((l) => (
+            <Link
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="display flex items-baseline gap-4 border-t border-creme/15 py-3 text-[clamp(3.5rem,16vw,6rem)]"
+              aria-current={pathname === l.href ? "page" : undefined}
+              className="display flex items-baseline gap-4 border-t border-creme/15 py-2 text-[clamp(3rem,13vw,6rem)]"
             >
-              <span className="font-sans text-sm tracking-normal text-rouge">0{i + 1}</span>
+              <span className="font-sans text-sm tracking-normal text-rouge">{l.n}</span>
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <p className="mt-8 text-sm text-muted-on-ink">

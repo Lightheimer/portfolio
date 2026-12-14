@@ -1,0 +1,142 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { motion } from "motion/react";
+import { useState } from "react";
+
+const DOORS = [
+  {
+    href: "/developpement",
+    n: "01",
+    title: "Développement",
+    line: "Produits, boutiques, outils métier",
+    photo: "/photos/06-au-bureau-ordinateur.jpg",
+    w: 1086,
+    h: 1448,
+  },
+  {
+    href: "/image",
+    n: "02",
+    title: "Image",
+    line: "Portraits, mode, lumière",
+    photo: "/photos/09-casquette-rouge.jpg",
+    w: 1122,
+    h: 1402,
+  },
+  {
+    href: "/creations",
+    n: "03",
+    title: "Créations",
+    line: "Un roman, une pochette, un atelier",
+    photo: "/photos/07-dos-noir-et-blanc.jpg",
+    w: 1086,
+    h: 1448,
+  },
+  {
+    href: "/parcours",
+    n: "04",
+    title: "Parcours",
+    line: "De Lomé à Paris, année par année",
+    photo: "/photos/03-portrait-sherpa-cravate.jpg",
+    w: 1122,
+    h: 1402,
+  },
+];
+
+/**
+ * Les portes : quatre panneaux. Sur ordinateur, celui survolé s'ouvre (largeur, couleur,
+ * texte), les autres se resserrent. Sur téléphone, les panneaux s'empilent et se dévoilent.
+ */
+export function Portes() {
+  const [active, setActive] = useState(0);
+  return (
+    <section id="portes" aria-labelledby="portes-titre" className="bg-ink px-3 pb-3 pt-24 text-creme sm:px-4">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4 px-2 sm:px-4">
+        <h2 id="portes-titre" className="display text-[clamp(3.5rem,10vw,9rem)]">
+          Quatre portes
+        </h2>
+        <p className="serif-it max-w-xs text-lg text-muted-on-ink">Entrez par celle qui vous ressemble.</p>
+      </div>
+
+      {/* Ordinateur */}
+      <ul className="hidden h-[78svh] gap-3 lg:flex" onMouseLeave={() => undefined}>
+        {DOORS.map((d, i) => {
+          const on = active === i;
+          return (
+            <motion.li
+              key={d.href}
+              layout
+              onMouseEnter={() => setActive(i)}
+              onFocus={() => setActive(i)}
+              animate={{ flexGrow: on ? 3.2 : 1 }}
+              transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+              className="relative basis-0 overflow-hidden"
+            >
+              <Link href={d.href} className="group absolute inset-0 block" data-cursor="Entrer">
+                <Image
+                  src={d.photo}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className={`object-cover transition-[filter,transform] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    on ? "scale-100 grayscale-0" : "scale-110 grayscale"
+                  }`}
+                />
+                <span className={`absolute inset-0 transition-colors duration-700 ${on ? "bg-ink/25" : "bg-ink/60"}`} />
+                <span className="absolute left-5 top-5 text-sm font-semibold tracking-[0.1em] text-rouge">{d.n}</span>
+                <span
+                  className={`display absolute bottom-6 left-5 origin-bottom-left whitespace-nowrap text-[clamp(3rem,5.5vw,6.5rem)] transition-transform duration-700 ${
+                    on ? "rotate-0" : "-rotate-90 translate-x-[0.9em]"
+                  }`}
+                >
+                  {d.title}
+                </span>
+                <span
+                  className={`absolute bottom-7 right-5 max-w-[14rem] text-right text-base transition-opacity duration-500 ${
+                    on ? "opacity-100 delay-300" : "opacity-0"
+                  }`}
+                >
+                  {d.line} <span aria-hidden="true">→</span>
+                </span>
+              </Link>
+            </motion.li>
+          );
+        })}
+      </ul>
+
+      {/* Téléphone et tablette */}
+      <ul className="flex flex-col gap-3 lg:hidden">
+        {DOORS.map((d, i) => (
+          <motion.li
+            key={d.href}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.3 }}
+            className="relative h-[46svh]"
+          >
+            <motion.div
+              className="absolute inset-0 overflow-hidden"
+              variants={{
+                hidden: { clipPath: "inset(0 0 100% 0)" },
+                show: { clipPath: "inset(0 0 0% 0)", transition: { duration: 1, delay: i * 0.05, ease: [0.76, 0, 0.24, 1] } },
+              }}
+            >
+              <Link href={d.href} className="absolute inset-0 block">
+                <Image src={d.photo} alt="" fill sizes="100vw" className="object-cover" />
+                <span className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" />
+                <span className="absolute left-4 top-4 text-sm font-semibold tracking-[0.1em] text-rouge">{d.n}</span>
+                <span className="absolute bottom-5 left-4 right-4">
+                  <span className="display block text-[clamp(3.25rem,14vw,6rem)]">{d.title}</span>
+                  <span className="mt-1 block text-base">
+                    {d.line} <span aria-hidden="true">→</span>
+                  </span>
+                </span>
+              </Link>
+            </motion.div>
+          </motion.li>
+        ))}
+      </ul>
+    </section>
+  );
+}
