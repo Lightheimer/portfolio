@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { animate, motion, useInView, useScroll, useTransform } from "motion/react";
+import { animate, motion, useInView, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Rise } from "@/components/site/reveal";
 
@@ -54,41 +54,89 @@ export function Stats() {
 }
 
 const STEPS = [
-  { t: "Écouter", d: "Ce qui vous fait perdre du temps, ce que vos clients demandent, ce qui doit marcher le premier jour." },
-  { t: "Dessiner", d: "Un parcours simple, une maquette qu'on peut cliquer, des choix écrits noir sur blanc." },
-  { t: "Construire", d: "Du code testé à chaque étape, livré par petites versions, jamais d'effet tunnel." },
-  { t: "Mettre en ligne", d: "Production surveillée, sauvegardes, explications claires pour l'équipe qui l'utilise." },
+  {
+    t: "Écouter",
+    d: "Ce qui vous fait perdre du temps, ce que vos clients demandent, ce qui doit marcher le premier jour.",
+    shot: "/projets/h4c-mobile.jpg",
+    who: "Hack4Children · UNICEF Togo",
+  },
+  {
+    t: "Dessiner",
+    d: "Un parcours simple, une maquette qu'on peut cliquer, des choix écrits noir sur blanc.",
+    shot: "/projets/thebook-mobile.jpg",
+    who: "The Book",
+  },
+  {
+    t: "Construire",
+    d: "Du code testé à chaque étape, livré par petites versions, jamais d'effet tunnel.",
+    shot: "/projets/wesley-mobile.jpg",
+    who: "Wesley World Shoes",
+  },
+  {
+    t: "Mettre en ligne",
+    d: "Production surveillée, sauvegardes, explications claires pour l'équipe qui l'utilise.",
+    shot: "/projets/cre-accueil-mobile.jpg",
+    who: "Espace entreprise · ITIC Paris",
+  },
 ];
 
 /**
- * La méthode : les étapes défilent pendant qu'une photo (détail de montre) reste épinglée
- * et tourne doucement : le temps, bien utilisé.
+ * La méthode : les étapes défilent pendant qu'un téléphone reste épinglé. Son écran change
+ * à chaque étape et montre un vrai produit livré, comme une preuve à côté de la promesse.
  */
 export function Methode() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const rotate = useTransform(scrollYProgress, [0, 1], [-8, 8]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.15, 1, 1.15]);
+  const ref = useRef<HTMLOListElement>(null);
+  const [active, setActive] = useState(0);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 60%", "end 60%"] });
+  const tilt = useTransform(scrollYProgress, [0, 1], [-4, 4]);
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    setActive(Math.min(STEPS.length - 1, Math.max(0, Math.floor(v * STEPS.length))));
+  });
   return (
-    <section ref={ref} aria-labelledby="methode-titre" className="bg-paper px-5 py-24 text-ink sm:px-8 sm:py-32">
+    <section aria-labelledby="methode-titre" className="bg-paper px-5 py-24 text-ink sm:px-8 sm:py-32">
       <h2 id="methode-titre" className="display text-[clamp(4rem,12vw,11rem)]">
         La méthode
       </h2>
       <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div className="relative hidden lg:block">
-          <div className="sticky top-[14svh]">
-            <motion.div style={{ rotate, scale }} className="frame w-[min(32vw,440px)]">
-              <Image src="/photos/17-detail-montre.jpg" alt="Détail d'une montre au poignet" width={1445} height={1088} sizes="440px" className="h-auto w-full" />
+        <div className="relative hidden lg:block" aria-hidden="true">
+          <div className="sticky top-[12svh] flex flex-col items-center">
+            <motion.div
+              style={{ rotate: tilt }}
+              className="relative aspect-[390/844] w-[min(22vw,300px)] overflow-hidden rounded-[2.4rem] border-[10px] border-ink bg-ink shadow-[24px_24px_0_#d2231b]"
+            >
+              {STEPS.map((s, i) => (
+                <motion.div
+                  key={s.shot}
+                  className="absolute inset-0"
+                  initial={false}
+                  animate={{ clipPath: i <= active ? "inset(0 0 0% 0)" : "inset(0 0 100% 0)" }}
+                  transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+                  style={{ zIndex: i }}
+                >
+                  <Image src={s.shot} alt="" fill sizes="300px" className="object-cover object-top" />
+                </motion.div>
+              ))}
             </motion.div>
+            <p className="mt-8 h-6 text-sm font-semibold uppercase tracking-[0.12em] text-rouge">{STEPS[active].who}</p>
           </div>
         </div>
-        <ol className="flex flex-col">
+        <ol ref={ref} className="flex flex-col">
           {STEPS.map((s, i) => (
-            <li key={s.t} className="border-t border-ink/25 py-10 lg:min-h-[42svh]">
+            <li key={s.t} className="border-t border-ink/25 py-10 lg:min-h-[48svh]">
               <Rise>
                 <p className="text-sm font-semibold tracking-[0.1em] text-rouge">0{i + 1}</p>
-                <h3 className="display mt-2 text-[clamp(3rem,7vw,6.5rem)]">{s.t}</h3>
+                <h3
+                  className={`display mt-2 text-[clamp(3rem,7vw,6.5rem)] transition-opacity duration-500 ${i === active ? "lg:opacity-100" : "lg:opacity-30"}`}
+                >
+                  {s.t}
+                </h3>
                 <p className="mt-3 max-w-md text-[1.25rem] leading-snug">{s.d}</p>
+                <div className="mt-6 flex items-center gap-4 lg:hidden">
+                  <div className="relative aspect-[390/844] w-28 shrink-0 overflow-hidden rounded-2xl border-[5px] border-ink">
+                    <Image src={s.shot} alt={`Écran de ${s.who}`} fill sizes="112px" className="object-cover object-top" />
+                  </div>
+                  <p className="text-sm font-semibold uppercase tracking-[0.1em] text-rouge">{s.who}</p>
+                </div>
               </Rise>
             </li>
           ))}
