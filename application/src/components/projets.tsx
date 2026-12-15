@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { projects, type Project } from "@/content/site";
@@ -107,12 +108,11 @@ export function Projets() {
               data-index={i}
               className="py-[6svh]"
             >
-              <button
-                type="button"
+              <Link
+                href={`/projets/${proj.slug}`}
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
-                onClick={() => setActive(i)}
-                aria-pressed={active === i}
+                data-cursor="Lire"
                 className={`display flex items-center gap-4 text-left text-[clamp(3rem,6.2vw,6.5rem)] transition-colors duration-300 ${
                   active === i ? "text-creme" : "text-creme/30 hover:text-creme/60"
                 }`}
@@ -121,7 +121,7 @@ export function Projets() {
                   →
                 </span>
                 {proj.title}
-              </button>
+              </Link>
             </li>
           ))}
         </ol>
@@ -140,11 +140,19 @@ export function Projets() {
           </p>
           <p className="mt-3 text-[1.375rem] leading-snug">{p.summary}</p>
           <p className="mt-3 text-sm text-muted-on-ink">{p.stack}</p>
-          {p.href && (
-            <a href={p.href} target="_blank" rel="noreferrer" className="mt-6 inline-flex min-h-12 items-center bg-creme px-6 text-sm font-semibold uppercase tracking-[0.08em] text-ink">
-              Voir en ligne <span className="sr-only">(nouvel onglet)</span>
-            </a>
-          )}
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              href={`/projets/${p.slug}`}
+              className="inline-flex min-h-12 items-center gap-2 bg-rouge px-6 text-sm font-semibold uppercase tracking-[0.08em] text-creme shadow-[5px_5px_0_#f5f0e6] transition-transform hover:-translate-y-0.5"
+            >
+              Lire l&apos;histoire <span aria-hidden="true">→</span>
+            </Link>
+            {p.href && (
+              <a href={p.href} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center bg-creme px-6 text-sm font-semibold uppercase tracking-[0.08em] text-ink">
+                Voir en ligne <span className="sr-only">(nouvel onglet)</span>
+              </a>
+            )}
+          </div>
         </div>
       </div>
 
@@ -152,24 +160,34 @@ export function Projets() {
       <ol className="flex flex-col gap-14 px-5 pb-24 md:hidden">
         {projects.map((proj) => (
           <li key={proj.slug}>
-            <div className="frame">
+            <Link href={`/projets/${proj.slug}`} className="block frame">
               {proj.image ? (
                 <Image src={proj.image} alt={`Aperçu de ${proj.title}`} width={1600} height={1000} sizes="92vw" className="aspect-[16/10] h-auto w-full object-cover object-top" />
               ) : (
                 <Poster p={proj} className="!aspect-[16/10]" />
               )}
-            </div>
-            <h3 className="display mt-5 text-[3.25rem]">{proj.title}</h3>
+            </Link>
+            <h3 className="display mt-5 text-[3.25rem]">
+              <Link href={`/projets/${proj.slug}`}>{proj.title}</Link>
+            </h3>
             <p className="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-rouge">
               {proj.kind} · {proj.status}
             </p>
             <p className="mt-3 text-lg leading-snug">{proj.summary}</p>
             <p className="mt-2 text-sm text-muted-on-ink">{proj.stack}</p>
-            {proj.href && (
-              <a href={proj.href} target="_blank" rel="noreferrer" className="mt-4 inline-flex min-h-11 items-center underline decoration-rouge decoration-2 underline-offset-4">
-                Voir en ligne <span className="sr-only">(nouvel onglet)</span>
-              </a>
-            )}
+            <div className="mt-5 flex flex-wrap items-center gap-5">
+              <Link
+                href={`/projets/${proj.slug}`}
+                className="inline-flex min-h-11 items-center gap-2 bg-rouge px-5 text-xs font-semibold uppercase tracking-[0.1em] text-creme shadow-[4px_4px_0_#f5f0e6]"
+              >
+                Lire l&apos;histoire <span aria-hidden="true">→</span>
+              </Link>
+              {proj.href && (
+                <a href={proj.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline decoration-rouge decoration-2 underline-offset-4">
+                  Voir en ligne <span className="sr-only">(nouvel onglet)</span>
+                </a>
+              )}
+            </div>
           </li>
         ))}
       </ol>

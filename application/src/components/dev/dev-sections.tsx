@@ -5,7 +5,7 @@ import { animate, motion, useInView, useMotionValueEvent, useScroll, useTransfor
 import { useEffect, useRef, useState } from "react";
 import { Rise } from "@/components/site/reveal";
 
-function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
+export function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const [v, setV] = useState(0);

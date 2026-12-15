@@ -137,7 +137,7 @@ export const projects: Project[] = [
     summary: "Les entreprises parcourent des profils anonymes, déposent leurs offres en quelques minutes, et l'équipe les relit avant qu'elles n'arrivent aux étudiants.",
     image: "/projets/cre-accueil.jpg",
     imageMobile: "/projets/cre-accueil-mobile.jpg",
-    status: "En préparation",
+    status: "En production",
   },
   {
     slug: "wesley",
@@ -159,7 +159,7 @@ export const projects: Project[] = [
     stack: "Next.js · Neon · Vercel",
     summary: "La plateforme d'un hackathon national : candidatures, équipes, dépôt des prototypes, notation des jurys et finale.",
     image: "/projets/h4c-desktop.jpg",
-    status: "Finale 9 déc.",
+    status: "Finale le 9 déc. 2026",
   },
   {
     slug: "the-book",
@@ -180,6 +180,7 @@ export const projects: Project[] = [
     stack: "Next.js · IA · PostgreSQL",
     summary: "Un assistant qui comprend ton argent en FCFA et te répond comme un ami bien organisé.",
     image: "/projets/walletmind.jpg",
+    href: "https://walletmind-theta.vercel.app",
     status: "En ligne",
   },
   {
@@ -200,6 +201,7 @@ export const projects: Project[] = [
     stack: "Next.js · Prisma · PostgreSQL",
     summary: "Une friperie haut de gamme en ligne, pensée comme un magazine.",
     image: "/projets/suzy.jpg",
+    href: "https://suzy-theta.vercel.app",
     status: "En ligne",
   },
   {
@@ -207,7 +209,7 @@ export const projects: Project[] = [
     title: "GFA",
     kind: "Assemblée nationale du Togo",
     year: "2026",
-    stack: "Laravel · Livewire · MySQL",
+    stack: "Laravel · Vue · PostgreSQL · IA",
     summary: "La gestion du courrier parlementaire, du dépôt à l'archivage.",
     image: "/projets/gfa-welcome.jpg",
     status: "Démo validée",
