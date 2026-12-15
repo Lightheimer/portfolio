@@ -6,6 +6,8 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { LetterRise } from "./reveal";
 import { Scramble } from "./scramble";
+import { localHref } from "@/lib/i18n";
+import { useLang } from "@/lib/lang";
 
 /**
  * En-tête de page : numéro, titre géant aux lettres qui montent, phrase brouillée,
@@ -69,13 +71,14 @@ export function PageHero({
 
 /** Grande bande « page suivante » en bas de chaque page. */
 export function NextPage({ href, label, n }: { href: string; label: string; n: string }) {
+  const lang = useLang();
   return (
     <Link
-      href={href}
-      data-cursor="Suivant"
+      href={localHref(lang, href)}
+      data-cursor={lang === "en" ? "Next" : "Suivant"}
       className="group relative block overflow-hidden bg-ink px-5 py-16 text-creme sm:px-8 sm:py-24"
     >
-      <span className="text-sm font-semibold uppercase tracking-[0.1em] text-rouge">Page suivante · {n}</span>
+      <span className="text-sm font-semibold uppercase tracking-[0.1em] text-rouge">{lang === "en" ? "Next page" : "Page suivante"} · {n}</span>
       <span className="display mt-3 flex items-center gap-6 text-[clamp(4rem,14vw,14rem)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-4">
         {label} <span aria-hidden="true" className="text-rouge transition-transform duration-700 group-hover:translate-x-6">→</span>
       </span>

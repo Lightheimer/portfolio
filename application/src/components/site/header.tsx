@@ -5,14 +5,34 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { localHref, otherLangHref } from "@/lib/i18n";
+import { useLang } from "@/lib/lang";
 
 export const NAV = [
-  { href: "/developpement", label: "Développement", n: "01" },
-  { href: "/image", label: "Image", n: "02" },
-  { href: "/creations", label: "Créations", n: "03" },
-  { href: "/parcours", label: "Parcours", n: "04" },
-  { href: "/contact", label: "Contact", n: "05" },
+  { href: "/developpement", label: { fr: "Développement", en: "Development" }, n: "01" },
+  { href: "/image", label: { fr: "Image", en: "Image" }, n: "02" },
+  { href: "/creations", label: { fr: "Créations", en: "Creations" }, n: "03" },
+  { href: "/parcours", label: { fr: "Parcours", en: "Journey" }, n: "04" },
+  { href: "/contact", label: { fr: "Contact", en: "Contact" }, n: "05" },
 ];
+
+/** FR / EN : même page dans l'autre langue (lien plein, les deux langues ont chacune leur document). */
+function LangSwitch({ pathname, className = "" }: { pathname: string; className?: string }) {
+  const lang = useLang();
+  return (
+    <a
+      href={otherLangHref(pathname)}
+      hrefLang={lang === "fr" ? "en" : "fr"}
+      lang={lang === "fr" ? "en" : "fr"}
+      className={`flex min-h-11 items-center gap-1 ${className}`}
+      aria-label={lang === "fr" ? "Read in English" : "Lire en français"}
+    >
+      <span className={lang === "fr" ? "" : "opacity-50"}>FR</span>
+      <span aria-hidden="true" className="opacity-50">/</span>
+      <span className={lang === "en" ? "" : "opacity-50"}>EN</span>
+    </a>
+  );
+}
 
 function ParisClock() {
   const [time, setTime] = useState<string>("");
@@ -31,7 +51,9 @@ function ParisClock() {
  * (focus piégé, Échap). Sur ordinateur, le menu s'ouvre aussi : c'est une scène à part entière.
  */
 export function Header() {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "/";
+  const lang = useLang();
+  const en = lang === "en";
   const [open, setOpen] = useState(false);
   // Le menu reste affiché le temps de son animation de fermeture, puis il est retiré (hidden).
   const [shown, setShown] = useState(false);
@@ -74,26 +96,27 @@ export function Header() {
         href="#contenu"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:bg-creme focus:px-4 focus:py-2 focus:text-ink"
       >
-        Aller au contenu
+        {en ? "Skip to content" : "Aller au contenu"}
       </a>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 text-white mix-blend-difference">
         <div className="flex items-center justify-between px-5 py-4 text-[0.8125rem] font-medium uppercase tracking-[0.08em] sm:px-8">
-          <Link href="/" className="pointer-events-auto display text-2xl tracking-normal" aria-label="Accueil">
+          <Link href={localHref(lang, "/")} className="pointer-events-auto display text-2xl tracking-normal" aria-label={en ? "Home" : "Accueil"}>
             S·K
           </Link>
           <nav aria-label="Pages" className="pointer-events-auto hidden gap-7 lg:flex">
             {NAV.map((l) => (
               <Link
                 key={l.href}
-                href={l.href}
-                aria-current={pathname === l.href ? "page" : undefined}
-                className={`transition-opacity hover:opacity-60 ${pathname === l.href ? "underline decoration-2 underline-offset-[6px]" : ""}`}
+                href={localHref(lang, l.href)}
+                aria-current={pathname === localHref(lang, l.href) ? "page" : undefined}
+                className={`transition-opacity hover:opacity-60 ${pathname === localHref(lang, l.href) ? "underline decoration-2 underline-offset-[6px]" : ""}`}
               >
-                {l.label}
+                {l.label[lang]}
               </Link>
             ))}
           </nav>
           <div className="pointer-events-auto flex items-center gap-5">
+            <LangSwitch pathname={pathname} />
             <MusicToggle />
             <span className="hidden sm:inline">
               <ParisClock />
@@ -136,7 +159,7 @@ export function Header() {
           transition={{ duration: 0.7, delay: open ? 0.15 : 0, ease: [0.76, 0, 0.24, 1] }}
         />
         <div className="relative flex items-center justify-between">
-          <Link href="/" onClick={() => setOpen(false)} className="display text-2xl">
+          <Link href={localHref(lang, "/")} onClick={() => setOpen(false)} className="display text-2xl">
             S·K
           </Link>
           <button
@@ -147,7 +170,7 @@ export function Header() {
             }}
             className="min-h-11 text-[0.8125rem] font-medium uppercase tracking-[0.08em]"
           >
-            Fermer
+            {en ? "Close" : "Fermer"}
           </button>
         </div>
         <nav aria-label="Pages" className="relative mt-auto flex flex-col">
@@ -160,21 +183,22 @@ export function Header() {
             >
             <Link
               key={l.href}
-              href={l.href}
+              href={localHref(lang, l.href)}
               onClick={() => setOpen(false)}
-              aria-current={pathname === l.href ? "page" : undefined}
+              aria-current={pathname === localHref(lang, l.href) ? "page" : undefined}
               className="display group flex items-baseline gap-4 py-2 text-[clamp(3rem,13vw,6rem)] transition-colors hover:text-rouge"
             >
               <span className="font-sans text-sm tracking-normal text-rouge">{l.n}</span>
-              <span className="transition-transform duration-500 group-hover:translate-x-3">{l.label}</span>
+              <span className="transition-transform duration-500 group-hover:translate-x-3">{l.label[lang]}</span>
             </Link>
             </motion.div>
             </div>
           ))}
         </nav>
-        <p className="relative mt-8 text-sm text-muted-on-ink">
+        <div className="relative mt-8 flex items-center justify-between text-sm uppercase tracking-[0.08em] text-muted-on-ink">
           <ParisClock />
-        </p>
+          <LangSwitch pathname={pathname} className="text-creme" />
+        </div>
       </motion.div>
     </>
   );

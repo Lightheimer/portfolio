@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { InstallButton } from "@/components/site/installer";
 import { CarteLink } from "@/components/site/carte";
-import { useLang } from "@/lib/i18n";
+import { useLang } from "@/lib/lang";
 
 /** Délai sans défilement avant le retour des boutons (ms). */
 const IDLE_MS = 350;

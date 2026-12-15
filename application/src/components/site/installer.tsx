@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/lib/lang";
+
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
@@ -49,6 +51,7 @@ export function InstallButton({ className = "", label = "Installer" }: { classNa
   const prompt = useSyncExternalStore(subscribe, () => deferred, () => null);
   const standalone = useStandalone();
   const [help, setHelp] = useState(false);
+  const t = useT();
 
   if (standalone) return null;
 
@@ -68,7 +71,7 @@ export function InstallButton({ className = "", label = "Installer" }: { classNa
     <span className="relative flex">
       <button type="button" onClick={onClick} className={className} aria-expanded={prompt ? undefined : help}>
         {label}
-        <span className="sr-only"> le portfolio sur cet appareil</span>
+        <span className="sr-only"> {t("le portfolio sur cet appareil", "the portfolio on this device")}</span>
       </button>
       {help && (
         <span
@@ -76,10 +79,10 @@ export function InstallButton({ className = "", label = "Installer" }: { classNa
           className="fixed inset-x-4 bottom-4 z-[80] mx-auto max-w-sm bg-ink p-4 text-left text-base normal-case leading-snug tracking-normal text-creme shadow-[8px_8px_0_#d2231b]"
         >
           {isIos()
-            ? "Sur iPhone : touchez le bouton Partager de Safari, puis « Sur l'écran d'accueil »."
-            : "Dans le menu du navigateur, choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil »."}
+            ? t("Sur iPhone : touchez le bouton Partager de Safari, puis « Sur l’écran d’accueil ».", "On iPhone: tap Safari’s Share button, then “Add to Home Screen”.")
+            : t("Dans le menu du navigateur, choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».", "In your browser menu, choose “Install app” or “Add to Home screen”.")}
           <button type="button" onClick={() => setHelp(false)} className="mt-3 block text-sm font-semibold uppercase tracking-[0.1em] text-rouge">
-            Compris
+            {t("Compris", "Got it")}
           </button>
         </span>
       )}

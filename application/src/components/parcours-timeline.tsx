@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
-import { chapters, moments, type Tone } from "@/content/site";
+import { type Tone } from "@/content/site";
+import { contentFor } from "@/content/i18n-content";
+import { useLang } from "@/lib/lang";
 import { LetterRise } from "@/components/site/reveal";
 import { TornEdge } from "@/components/site/torn-edge";
 
@@ -19,6 +21,8 @@ const ease = [0.16, 1, 0.3, 1] as const;
  * année géante, filet vertical, texte court, photo encadrée ; bords déchirés entre les couleurs.
  */
 export function Parcours() {
+  const lang = useLang();
+  const { chapters, moments } = contentFor(lang);
   // Avec « réduire les animations », MotionConfig (reducedMotion="user") ne garde que le fondu.
   const enter = (delay = 0) => ({
     initial: { opacity: 0, y: 48 },
@@ -31,7 +35,7 @@ export function Parcours() {
     <section id="parcours" aria-labelledby="parcours-titre" className="relative">
       <div className="relative bg-paper px-5 pb-20 pt-28 sm:px-8 sm:pt-32">
         <h1 id="parcours-titre" className="text-center">
-          <LetterRise text="Parcours" delay={0.55} className="display block text-[clamp(4.5rem,19vw,20rem)] text-rouge" />
+          <LetterRise text={lang === "en" ? "Journey" : "Parcours"} delay={0.55} className="display block text-[clamp(4.5rem,19vw,20rem)] text-rouge" />
         </h1>
         <ol className="mx-auto mt-10 flex max-w-3xl flex-col items-center gap-1">
           {chapters.map((c) => (
@@ -44,8 +48,17 @@ export function Parcours() {
           ))}
         </ol>
         <p className="mx-auto mt-12 max-w-2xl text-center text-[1.375rem] leading-snug sm:text-[1.75rem]">
-          De Lomé à Paris : des stages, des clients, un hackathon national et une école. Toujours la même chose au
-          centre, <span className="serif-it">livrer des outils utiles</span>.
+          {lang === "en" ? (
+            <>
+              From Lomé to Paris: internships, clients, a national hackathon and a school. Always the same thing at the
+              centre, <span className="serif-it">shipping useful tools</span>.
+            </>
+          ) : (
+            <>
+              De Lomé à Paris : des stages, des clients, un hackathon national et une école. Toujours la même chose au
+              centre, <span className="serif-it">livrer des outils utiles</span>.
+            </>
+          )}
         </p>
       </div>
 
@@ -86,7 +99,7 @@ export function Parcours() {
                   {m.title}
                 </h3>
                 <p className="mt-4 max-w-xl text-[1.25rem] leading-snug sm:text-[1.5rem]">{m.body}</p>
-                <ul className="mt-6 flex flex-wrap gap-2" aria-label="Mots-clés">
+                <ul className="mt-6 flex flex-wrap gap-2" aria-label={lang === "en" ? "Keywords" : "Mots-clés"}>
                   {m.tags.map((tag) => (
                     <li key={tag} className={`border px-3 py-1 text-xs font-semibold uppercase tracking-[0.08em] ${m.tone === "paper" ? "border-ink/30" : "border-creme/40"}`}>
                       {tag}

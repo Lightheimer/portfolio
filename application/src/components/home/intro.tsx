@@ -1,5 +1,6 @@
 "use client";
 
+import { useLang } from "@/lib/lang";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
@@ -20,9 +21,11 @@ const CUTS = [
   "/photos/04-portrait-face-naturel.jpg",
 ];
 const WORDS = ["Code", "Image", "Récit", "Lomé", "Paris", "Samuel"];
+const WORDS_EN = ["Code", "Image", "Story", "Lomé", "Paris", "Samuel"];
 
 export function Intro() {
   const [count, setCount] = useState(0);
+  const lang = useLang();
   const [phase, setPhase] = useState<"cuts" | "eye" | "open" | "gone">("cuts");
 
   useEffect(() => {
@@ -96,7 +99,7 @@ export function Intro() {
         </div>
         <p className="display absolute left-5 top-5 text-sm tracking-[0.2em] sm:left-8">Portfolio · 2026</p>
         <p className="display absolute bottom-5 left-5 text-[clamp(3rem,9vw,7rem)] sm:left-8">
-          {phase === "cuts" ? WORDS[Math.min(WORDS.length - 1, cutIndex)] : "Samuel Koudji"}
+          {phase === "cuts" ? (lang === "en" ? WORDS_EN : WORDS)[Math.min(WORDS.length - 1, cutIndex)] : "Samuel Koudji"}
         </p>
         <p className="display absolute bottom-5 right-5 text-[clamp(3rem,9vw,7rem)] tabular-nums text-rouge sm:right-8">
           {String(count).padStart(3, "0")}

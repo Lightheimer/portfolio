@@ -1,9 +1,10 @@
 "use client";
 
+import { useLang } from "@/lib/lang";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef } from "react";
 
-const PHRASE = "Je construis des outils que les gens utilisent vraiment";
+const PHRASES = { fr: "Je construis des outils que les gens utilisent vraiment", en: "I build tools that people actually use" };
 
 /**
  * Grande phrase qui glisse de droite à gauche pendant le défilement (épinglée environ 1,6 écran).
@@ -11,6 +12,8 @@ const PHRASE = "Je construis des outils que les gens utilisent vraiment";
  * la phrase s'affiche simplement sur plusieurs lignes.
  */
 export function Phrase() {
+  const lang = useLang();
+  const PHRASE = PHRASES[lang];
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const textRef = useRef<HTMLParagraphElement>(null);
@@ -34,10 +37,10 @@ export function Phrase() {
 
   return (
     <>
-      <section aria-label="Ce que je fais" className="hidden bg-ink px-5 py-24 text-creme motion-reduce:block sm:px-8">
+      <section aria-label={lang === "en" ? "What I do" : "Ce que je fais"} className="hidden bg-ink px-5 py-24 text-creme motion-reduce:block sm:px-8">
         <p className="display text-[clamp(3.5rem,11vw,11rem)]">{PHRASE}.</p>
       </section>
-      <section ref={ref} aria-label="Ce que je fais" className="relative h-[300vh] bg-ink text-creme motion-reduce:hidden">
+      <section ref={ref} aria-label={lang === "en" ? "What I do" : "Ce que je fais"} className="relative h-[300vh] bg-ink text-creme motion-reduce:hidden">
         <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
           <p className="sr-only">{PHRASE}.</p>
           <motion.p ref={textRef} aria-hidden="true" style={{ x }} className="display whitespace-nowrap text-[clamp(7rem,26vw,24rem)]">

@@ -1,5 +1,7 @@
 "use client";
 
+import { useLang } from "@/lib/lang";
+
 import { useEffect, useRef, useState } from "react";
 import { identity } from "@/content/site";
 
@@ -10,6 +12,7 @@ import { identity } from "@/content/site";
  * Le choix est gardé pour la session (onglet) ; il faut toujours un clic pour relancer après un rechargement.
  */
 export function MusicToggle() {
+  const lang = useLang();
   const audio = useRef<HTMLAudioElement>(null);
   const [on, setOn] = useState(false);
   const src = identity.music;
@@ -43,6 +46,7 @@ export function MusicToggle() {
     }
   }
 
+  const en = lang === "en";
   return (
     <>
       <audio ref={audio} src={src} loop preload="none" />
@@ -51,7 +55,7 @@ export function MusicToggle() {
         onClick={toggle}
         aria-pressed={on}
         className="flex min-h-11 items-center gap-2 uppercase"
-        title={on ? "Couper la musique" : "Lancer la musique"}
+        title={on ? (en ? "Mute the music" : "Couper la musique") : en ? "Play the music" : "Lancer la musique"}
       >
         <span aria-hidden="true" className="flex h-3.5 items-end gap-[2px]">
           {[0, 1, 2, 3].map((i) => (
@@ -62,8 +66,8 @@ export function MusicToggle() {
             />
           ))}
         </span>
-        <span>Son</span>
-        <span className="sr-only">{on ? " : activé, cliquer pour couper" : " : coupé, cliquer pour lancer la musique"}</span>
+        <span>{en ? "Sound" : "Son"}</span>
+        <span className="sr-only">{on ? (en ? ": on, click to mute" : " : activé, cliquer pour couper") : en ? ": off, click to play the music" : " : coupé, cliquer pour lancer la musique"}</span>
       </button>
     </>
   );

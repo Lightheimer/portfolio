@@ -1,15 +1,6 @@
-"use client";
-
-import { usePathname } from "next/navigation";
-
+/** Langues du site : types et liens, utilisables côté serveur comme côté client. Les hooks sont dans lang.ts. */
 export type Lang = "fr" | "en";
 export type L = { fr: string; en: string };
-
-/** Langue de la page : tout ce qui est sous /en est en anglais, le reste en français. */
-export function useLang(): Lang {
-  const p = usePathname() ?? "/";
-  return p === "/en" || p.startsWith("/en/") ? "en" : "fr";
-}
 
 /** Lien interne dans la bonne langue (les chemins restent les mêmes, préfixés par /en). */
 export function localHref(lang: Lang, path: string) {

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { LetterRise } from "@/components/site/reveal";
+import { useT } from "@/lib/lang";
 
 /** Délai d'entrée : après l'ouverture si elle est jouée, tout de suite sinon. */
 function useEntryDelay() {
@@ -35,11 +36,12 @@ export function HeroHome() {
   const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-12, 12]), { stiffness: 120, damping: 14 });
 
   const ready = delay !== null;
+  const t = useT();
 
   return (
     <section
       ref={ref}
-      aria-label="Présentation"
+      aria-label={t("Présentation", "Introduction")}
       onPointerMove={(e) => {
         if (e.pointerType !== "mouse") return;
         const r = e.currentTarget.getBoundingClientRect();
@@ -48,7 +50,7 @@ export function HeroHome() {
       }}
       className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-paper px-5 pb-8 pt-20 sm:px-8"
     >
-      <h1 className="sr-only">Junior Samuel Koudji, développeur full-stack, image et récit</h1>
+      <h1 className="sr-only">{t("Junior Samuel Koudji, développeur full-stack, image et récit", "Junior Samuel Koudji, full-stack developer, image and storytelling")}</h1>
 
       <motion.div aria-hidden="true" style={{ x: left }} className="relative z-0">
         {ready ? (
@@ -65,10 +67,10 @@ export function HeroHome() {
         className="relative z-10 mx-auto my-4 w-[min(56vw,240px)] sm:absolute sm:left-[5%] sm:top-[54%] sm:my-0 sm:w-[min(25vw,330px,32svh)] sm:-translate-y-1/2"
         style={{ perspective: 900 }}
       >
-        <motion.div style={{ rotateX: rx, rotateY: ry }} className="frame -rotate-2" data-cursor="Moi">
+        <motion.div style={{ rotateX: rx, rotateY: ry }} className="frame -rotate-2" data-cursor={t("Moi", "Me")}>
           <Image
             src="/photos/03-portrait-sherpa-cravate.jpg"
-            alt="Portrait de Samuel Koudji en veste sherpa et cravate"
+            alt={t("Portrait de Samuel Koudji en veste sherpa et cravate", "Portrait of Samuel Koudji in a sherpa jacket and tie")}
             width={1122}
             height={1402}
             preload
@@ -112,14 +114,14 @@ export function HeroHome() {
         className="relative z-20 mt-6 grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end"
       >
         <p className="max-w-md text-[1.375rem] font-medium leading-tight sm:text-[1.625rem]">
-          Je code des produits, je pose devant l&apos;objectif, j&apos;écris des histoires.{" "}
-          <span className="serif-it">Trois façons de raconter la même personne.</span>
+          {t("Je code des produits, je pose devant l’objectif, j’écris des histoires.", "I build products, I stand in front of the camera, I write stories.")}{" "}
+          <span className="serif-it">{t("Trois façons de raconter la même personne.", "Three ways of telling the same person.")}</span>
         </p>
         <Link
           href="#portes"
           className="inline-flex min-h-12 items-center gap-3 text-sm font-semibold uppercase tracking-[0.08em]"
         >
-          <span className="inline-block h-px w-10 bg-ink" aria-hidden="true" /> Choisir une porte
+          <span className="inline-block h-px w-10 bg-ink" aria-hidden="true" /> {t("Choisir une porte", "Pick a door")}
         </Link>
       </motion.div>
     </section>

@@ -4,13 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { useState } from "react";
+import { useT } from "@/lib/lang";
 
 const DOORS = [
   {
     href: "/developpement",
     n: "01",
-    title: "Développement",
-    line: "Produits, boutiques, outils métier",
+    title: { fr: "Développement", en: "Development" },
+    line: { fr: "Produits, boutiques, outils métier", en: "Products, shops, business tools" },
     photo: "/photos/06-au-bureau-ordinateur.jpg",
     w: 1086,
     h: 1448,
@@ -18,8 +19,8 @@ const DOORS = [
   {
     href: "/image",
     n: "02",
-    title: "Image",
-    line: "Portraits, mode, lumière",
+    title: { fr: "Image", en: "Image" },
+    line: { fr: "Portraits, mode, lumière", en: "Portraits, fashion, light" },
     photo: "/photos/09-casquette-rouge.jpg",
     w: 1122,
     h: 1402,
@@ -27,8 +28,8 @@ const DOORS = [
   {
     href: "/creations",
     n: "03",
-    title: "Créations",
-    line: "Un roman, une pochette, un atelier",
+    title: { fr: "Créations", en: "Creations" },
+    line: { fr: "Un roman, une pochette, un atelier", en: "A novel, a cover, a workshop" },
     photo: "/photos/21-cover-la-voix-bleue.jpg",
     w: 1122,
     h: 1402,
@@ -36,8 +37,8 @@ const DOORS = [
   {
     href: "/parcours",
     n: "04",
-    title: "Parcours",
-    line: "De Lomé à Paris, année par année",
+    title: { fr: "Parcours", en: "Journey" },
+    line: { fr: "De Lomé à Paris, année par année", en: "From Lomé to Paris, year by year" },
     photo: "/photos/15-fauteuil-ambiance.jpg",
     w: 1086,
     h: 1448,
@@ -50,13 +51,14 @@ const DOORS = [
  */
 export function Portes() {
   const [active, setActive] = useState(0);
+  const t = useT();
   return (
     <section id="portes" aria-labelledby="portes-titre" className="bg-ink px-3 pb-3 pt-24 text-creme sm:px-4">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4 px-2 sm:px-4">
         <h2 id="portes-titre" className="display text-[clamp(3.5rem,10vw,9rem)]">
-          Quatre portes
+          {t("Quatre portes", "Four doors")}
         </h2>
-        <p className="serif-it max-w-xs text-lg text-muted-on-ink">Entrez par celle qui vous ressemble.</p>
+        <p className="serif-it max-w-xs text-lg text-muted-on-ink">{t("Entrez par celle qui vous ressemble.", "Walk through the one that feels like you.")}</p>
       </div>
 
       {/* Ordinateur */}
@@ -73,7 +75,7 @@ export function Portes() {
               transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
               className="relative basis-0 overflow-hidden"
             >
-              <Link href={d.href} className="group absolute inset-0 block" data-cursor="Entrer">
+              <Link href={t.href(d.href)} className="group absolute inset-0 block" data-cursor={t("Entrer", "Enter")}>
                 <Image
                   src={d.photo}
                   alt=""
@@ -92,21 +94,21 @@ export function Portes() {
                     on ? "bg-creme px-4 py-3 text-ink shadow-[5px_5px_0_#d2231b]" : "h-11 w-11 justify-center bg-creme/90 text-ink"
                   }`}
                 >
-                  {on ? <>Entrer <span className="transition-transform group-hover:translate-x-1">→</span></> : <span className="relative flex h-full w-full items-center justify-center"><span className="absolute inset-0 animate-ping bg-creme/60 motion-reduce:animate-none" />+</span>}
+                  {on ? <>{t("Entrer", "Enter")} <span className="transition-transform group-hover:translate-x-1">→</span></> : <span className="relative flex h-full w-full items-center justify-center"><span className="absolute inset-0 animate-ping bg-creme/60 motion-reduce:animate-none" />+</span>}
                 </span>
                 <span
                   className={`display absolute bottom-6 left-5 origin-bottom-left whitespace-nowrap text-[clamp(3rem,5.5vw,6.5rem)] transition-transform duration-700 ${
                     on ? "rotate-0" : "-rotate-90 translate-x-[0.9em]"
                   }`}
                 >
-                  {d.title}
+                  {d.title[t.lang]}
                 </span>
                 <span
                   className={`absolute bottom-7 right-5 max-w-[14rem] text-right text-base transition-opacity duration-500 ${
                     on ? "opacity-100 delay-300" : "opacity-0"
                   }`}
                 >
-                  {d.line} <span aria-hidden="true">→</span>
+                  {d.line[t.lang]} <span aria-hidden="true">→</span>
                 </span>
               </Link>
             </motion.li>
@@ -131,17 +133,17 @@ export function Portes() {
                 show: { clipPath: "inset(0 0 0% 0)", transition: { duration: 1, delay: i * 0.05, ease: [0.76, 0, 0.24, 1] } },
               }}
             >
-              <Link href={d.href} className="absolute inset-0 block">
+              <Link href={t.href(d.href)} className="absolute inset-0 block">
                 <Image src={d.photo} alt="" fill sizes="100vw" className="object-cover" />
                 <span className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" />
                 <span className="absolute left-4 top-4 text-sm font-semibold tracking-[0.1em] text-rouge">{d.n}</span>
                 <span aria-hidden="true" className="absolute right-4 top-4 flex items-center gap-2 bg-creme px-4 py-3 font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink shadow-[5px_5px_0_#d2231b]">
-                  Entrer <span>→</span>
+                  {t("Entrer", "Enter")} <span>→</span>
                 </span>
                 <span className="absolute bottom-5 left-4 right-4">
-                  <span className="display block text-[clamp(3.25rem,14vw,6rem)]">{d.title}</span>
+                  <span className="display block text-[clamp(3.25rem,14vw,6rem)]">{d.title[t.lang]}</span>
                   <span className="mt-1 block text-base">
-                    {d.line} <span aria-hidden="true">→</span>
+                    {d.line[t.lang]} <span aria-hidden="true">→</span>
                   </span>
                 </span>
               </Link>
